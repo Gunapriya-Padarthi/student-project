@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Add Student</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Add Student</h2>
+
+    <form method="POST">
+
+        <input type="text"
+        name="student_name"
+        placeholder="Student Name"
+        required>
+
+        <input type="text"
+        name="reg_no"
+        placeholder="Registration Number"
+        required>
+
+        <input type="number"
+        step="0.1"
+        name="attendance"
+        placeholder="Attendance"
+        required>
+
+        <input type="number"
+        step="0.1"
+        name="study_hours"
+        placeholder="Study Hours"
+        required>
+
+        <input type="number"
+        step="0.1"
+        name="marks"
+        placeholder="Marks"
+        required>
+
+        <input type="number"
+        step="0.1"
+        name="assignments"
+        placeholder="Assignments"
+        required>
+
+        <select name="result" required>
+
+            <option value="">
+                Select Result
+            </option>
+
+            <option value="Pass">
+                Pass
+            </option>
+
+            <option value="Fail">
+                Fail
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Add Student
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

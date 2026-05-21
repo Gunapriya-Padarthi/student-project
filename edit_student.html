@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Student</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #dbeafe, #eef2ff);
+        }
+
+        .container{
+            width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        input{
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        select{
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: darkblue;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Student</h2>
+
+    <form method="POST">
+
+        <input type="text"
+        name="student_name"
+        value="{{ student[1] }}"
+        placeholder="Student Name"
+        required>
+
+        <input type="text"
+        name="reg_no"
+        value="{{ student[2] }}"
+        placeholder="Register Number"
+        required>
+
+        <input type="number"
+        step="0.1"
+        name="attendance"
+        value="{{ student[3] }}"
+        placeholder="Attendance"
+        required>
+
+        <input type="number"
+        step="0.1"
+        name="study_hours"
+        value="{{ student[4] }}"
+        placeholder="Study Hours"
+        required>
+
+        <input type="number"
+        step="0.1"
+        name="marks"
+        value="{{ student[5] }}"
+        placeholder="Marks"
+        required>
+
+        <input type="number"
+        step="0.1"
+        name="assignments"
+        value="{{ student[6] }}"
+        placeholder="Assignments"
+        required>
+
+        <select name="result">
+
+            <option value="Pass"
+            {% if student[7] == "Pass" %} selected {% endif %}>
+            Pass
+            </option>
+
+            <option value="Fail"
+            {% if student[7] == "Fail" %} selected {% endif %}>
+            Fail
+            </option>
+
+        </select>
+
+        <button type="submit">Update Student</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

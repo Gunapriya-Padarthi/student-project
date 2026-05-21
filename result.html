@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Details</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="box">
+    <h2>Student Details</h2>
+
+    <p><b>Name:</b> {{ student[1] }}</p>
+    <p><b>Reg No:</b> {{ student[2] }}</p>
+    <p><b>Attendance:</b> {{ student[3] }}%</p>
+    <p><b>Study Hours:</b> {{ student[4] }}</p>
+    <p><b>Previous Marks:</b> {{ student[5] }}</p>
+    <p><b>Assignments:</b> {{ student[6] }}</p>
+
+    <h1 style="color: {% if student[7]=='Pass' %}green{% else %}red{% endif %};">
+        {{ student[7] }}
+    </h1>
+
+    <a href="/">Back</a>
+</div>
+
+</body>
+</html>
